@@ -219,7 +219,7 @@
           <span>Kanal</span>
           <span>📺</span>
         </a>
-        <button onclick="openConnectModal('VIP O\'YINCHILAR', 1000000)"
+        <button onclick="openConnectModal('ULTRA BOT', 1500000)"
           class="gold-gradient gold-gradient-hover text-black font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 transition cursor-pointer">
           🚀 Boshlash
         </button>
@@ -249,13 +249,46 @@
         <!-- Main Headline -->
         <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-[1.12] tracking-tight mb-6">
           Kredit va qarzlardan qutulib, <br class="hidden sm:block" />
-          <span class="gold-text">kuniga 2 000 000 so'mgacha</span> sof daromad oling
+          <span class="gold-text">kuniga 6 000 000 so'mgacha</span> sof daromad oling
         </h1>
 
-        <!-- Subheadline -->
-        <p class="text-gray-400 text-base sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-          Sun'iy intellekt va avtomatlashtirilgan Telegram-bot algoritmi orqali hech qanday tajribasiz, telefoningizdan kunlik barqaror daromad olishni bugunoq boshlang.
+        <!-- Clear Uzbek Explanation of All 3 Bot Tiers -->
+        <p class="text-gray-300 text-base sm:text-xl max-w-3xl mx-auto mb-8 leading-relaxed">
+          Avtomatlashtirilgan Telegram-bot tizimimiz 3 ta maxsus tarifda ishlaydi:
+          <strong class="text-white">Light Bot</strong> yordamida <span class="text-emerald-400 font-extrabold">1 500 000 so'm</span>,
+          <strong class="text-white">Pro Bot</strong> yordamida <span class="text-amber-300 font-extrabold">3 000 000 so'm</span>,
+          <strong class="text-white">Ultra Bot</strong> yordamida esa <span class="gold-text font-extrabold">6 000 000 so'm</span> sof foyda ishlashingiz mumkin!
         </p>
+
+        <!-- 3 Quick Tier Summary Pills -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-3xl mx-auto mb-10">
+          <div onclick="openConnectModal('LIGHT BOT', 350000)" class="glass-panel hover:border-emerald-400/50 rounded-2xl p-4 text-left cursor-pointer transition">
+            <div class="flex items-center justify-between text-xs text-gray-400 font-bold">
+              <span>🟢 LIGHT BOT</span>
+              <span class="text-emerald-400">350 000 so'm/oy</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1 font-mono-code">1 500 000 so'm</div>
+            <div class="text-[11px] text-gray-400 mt-1">Aniqlik 75–80% • «Chicken Road»</div>
+          </div>
+
+          <div onclick="openConnectModal('PRO BOT', 500000)" class="glass-panel hover:border-amber-400/50 rounded-2xl p-4 text-left cursor-pointer transition">
+            <div class="flex items-center justify-between text-xs text-gray-400 font-bold">
+              <span>🟡 PRO BOT</span>
+              <span class="text-amber-400">500 000 so'm/oy</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-1 font-mono-code">3 000 000 so'm</div>
+            <div class="text-[11px] text-gray-400 mt-1">Aniqlik 85–90% • «Chicken Road» & «Mines»</div>
+          </div>
+
+          <div onclick="openConnectModal('ULTRA BOT', 1000000)" class="glass-gold-border hover:scale-[1.02] rounded-2xl p-4 text-left cursor-pointer transition">
+            <div class="flex items-center justify-between text-xs text-amber-300 font-extrabold">
+              <span>🔴 ULTRA BOT</span>
+              <span class="bg-amber-500 text-black px-1.5 py-0.2 rounded text-[10px]">1 000 000/oy</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-extrabold gold-text mt-1 font-mono-code">6 000 000 so'm</div>
+            <div class="text-[11px] text-gray-300 mt-1">Aniqlik 90–99% • Cheksiz AI signallar</div>
+          </div>
+        </div>
 
         <!-- Primary CTA Buttons -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto">
@@ -306,17 +339,17 @@
 
           <!-- Tariff Multiplier Toggle -->
           <div class="flex items-center bg-black/50 p-1.5 rounded-2xl border border-white/10 self-start md:self-auto">
-            <button onclick="setCalcTariff('light', 3.5)" id="calc-btn-light"
-              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-white/10 text-white">
-              Light (3.5x)
-            </button>
-            <button onclick="setCalcTariff('pro', 4.5)" id="calc-btn-pro"
-              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition gold-gradient text-black mx-1">
-              Pro (4.5x)
-            </button>
-            <button onclick="setCalcTariff('vip', 6.0)" id="calc-btn-vip"
+            <button onclick="setCalcTariff('light', 3.5, 350000)" id="calc-btn-light"
               class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-gray-400 hover:text-white">
-              VIP (6.0x)
+              Light Bot (3.5x)
+            </button>
+            <button onclick="setCalcTariff('pro', 7.0, 500000)" id="calc-btn-pro"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition gold-gradient text-black mx-1">
+              Pro Bot (7x)
+            </button>
+            <button onclick="setCalcTariff('ultra', 12.0, 1000000)" id="calc-btn-ultra"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-gray-400 hover:text-white">
+              Ultra Bot (12x)
             </button>
           </div>
         </div>
@@ -327,14 +360,14 @@
             <div>
               <div class="flex justify-between items-baseline mb-3">
                 <span class="text-sm font-semibold text-gray-300">Boshlang'ich depozit:</span>
-                <span id="calcDepositDisplay" class="text-2xl sm:text-3xl font-extrabold gold-text font-mono-code">500 000 so'm</span>
+                <span id="calcDepositDisplay" class="text-2xl sm:text-3xl font-extrabold gold-text font-mono-code">1 000 000 so'm</span>
               </div>
-              <input id="calcSlider" type="range" min="200000" max="10000000" step="100000" value="500000" class="w-full" />
+              <input id="calcSlider" type="range" min="200000" max="5000000" step="100000" value="1000000" class="w-full" />
               <div class="flex justify-between text-[11px] text-gray-500 mt-2 font-mono-code">
                 <span>200 000</span>
-                <span>2 500 000</span>
+                <span>1 500 000</span>
+                <span>3 000 000</span>
                 <span>5 000 000</span>
-                <span>10 000 000</span>
               </div>
             </div>
 
@@ -342,15 +375,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <div class="bg-black/50 border border-emerald-500/25 rounded-2xl p-4">
                 <div class="text-xs text-gray-400">Kunlik sof foyda:</div>
-                <div id="calcDailyDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1 font-mono-code">2 250 000 so'm</div>
+                <div id="calcDailyDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1 font-mono-code">3 000 000 so'm</div>
               </div>
               <div class="bg-black/50 border border-amber-500/25 rounded-2xl p-4">
                 <div class="text-xs text-gray-400">Haftalik daromad:</div>
-                <div id="calcWeeklyDisplay" class="text-lg sm:text-xl font-extrabold gold-text mt-1 font-mono-code">15 750 000 so'm</div>
+                <div id="calcWeeklyDisplay" class="text-lg sm:text-xl font-extrabold gold-text mt-1 font-mono-code">21 000 000 so'm</div>
               </div>
               <div class="bg-black/50 border border-sky-500/25 rounded-2xl p-4">
                 <div class="text-xs text-gray-400">Oylik potensial:</div>
-                <div id="calcMonthlyDisplay" class="text-lg sm:text-xl font-extrabold text-sky-300 mt-1 font-mono-code">67 500 000 so'm</div>
+                <div id="calcMonthlyDisplay" class="text-lg sm:text-xl font-extrabold text-sky-300 mt-1 font-mono-code">90 000 000 so'm</div>
               </div>
             </div>
 
@@ -492,77 +525,97 @@
     <section class="py-14 px-4">
       <div class="max-w-6xl mx-auto">
         <div class="text-center mb-12">
-          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Tariflar va Imkoniyatlar</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">O'zingizga mos yo'nalishni tanlang</h2>
-          <p class="text-gray-400 max-w-xl mx-auto mt-2 text-sm sm:text-base">Har bir tarifda Raxmonning shaxsiy qo'llab-quvvatlovi va tayyor algoritm mavjud</p>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Bot Tariflari va Daromad Miqdori</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Qaysi bot bilan qancha pul ishlaysiz?</h2>
+          <p class="text-gray-300 max-w-2xl mx-auto mt-3 text-sm sm:text-base leading-relaxed">
+            Har bir tarif o'zining alohida algoritm quvvatiga ega:
+            <strong class="text-emerald-400">Light Bot</strong> bilan <strong>1 500 000 so'm</strong>,
+            <strong class="text-amber-300">Pro Bot</strong> bilan <strong>3 000 000 so'm</strong>,
+            <strong class="gold-text">Ultra Bot</strong> bilan esa <strong>6 000 000 so'm</strong> daromad oling.
+          </p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 items-stretch">
-          <!-- Tariff 1: LIGHT TARIFI -->
+          <!-- Tariff 1: LIGHT BOT -->
           <div class="glass-panel rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Boshlang'ich</span>
-                <span class="text-xs bg-white/5 px-2.5 py-1 rounded-lg text-gray-300">3.5x algoritm</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">🟢 Light Bot</span>
+                <span class="text-xs bg-emerald-500/15 px-2.5 py-1 rounded-lg text-emerald-300 font-bold">Aniqlik: 75–80%</span>
               </div>
-              <h3 class="text-2xl font-extrabold mt-2">LIGHT TARIFI</h3>
-              <div class="text-3xl font-extrabold mt-4 mb-6">2 000 000 <span class="text-sm font-normal text-gray-400">so'm/kunigacha</span></div>
-              <ul class="space-y-3.5 text-gray-300 text-sm mb-8">
-                <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span><span>Botga to'liq kirish huquqi</span></li>
-                <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span><span>Kredit va qarzlarni yopish strategiyasi</span></li>
-                <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span><span>24/7 texnik yordam va video qo'llanma</span></li>
+              <h3 class="text-2xl font-extrabold mt-2">350 000 <span class="text-sm font-normal text-gray-400">so'm / oy</span></h3>
+              <div class="text-sm font-bold text-emerald-400 mt-1 mb-5 font-mono-code">Daromad: 1 500 000 so'm</div>
+              <ul class="space-y-3 text-gray-300 text-xs sm:text-sm mb-8">
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Aniqlik: <strong>75–80%</strong></span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Kuniga <strong>50 tagacha</strong> signal</span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Faqat: <strong>«chicken road»</strong></span></li>
+                <li class="flex items-start gap-2.5 text-gray-500"><span>❌</span><span>Texnik yordam yo'q</span></li>
+                <li class="flex items-start gap-2.5 text-gray-500"><span>❌</span><span>Koeffitsient filtri yo'q</span></li>
               </ul>
             </div>
-            <button onclick="openConnectModal('LIGHT TARIFI', 500000)"
-              class="w-full py-3.5 rounded-2xl bg-white/10 hover:bg-amber-500 hover:text-black font-extrabold text-sm transition cursor-pointer">
-              Light tarifini ulash →
+            <button onclick="openConnectModal('LIGHT BOT', 350000)"
+              class="w-full py-3.5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-black font-extrabold text-sm transition cursor-pointer">
+              🟢 Light Botni ulash (350 000 so'm) →
             </button>
           </div>
 
-          <!-- Tariff 2: VIP O'YINCHILAR (Highlighted Gold) -->
+          <!-- Tariff 2: PRO BOT -->
+          <div class="glass-panel rounded-3xl p-7 sm:p-8 border border-amber-400/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">🟡 Pro Bot</span>
+                <span class="text-xs bg-amber-500/15 px-2.5 py-1 rounded-lg text-amber-300 font-bold">Aniqlik: 85–90%</span>
+              </div>
+              <h3 class="text-2xl font-extrabold mt-2">500 000 <span class="text-sm font-normal text-gray-400">so'm / oy</span></h3>
+              <div class="text-sm font-bold text-amber-300 mt-1 mb-5 font-mono-code">Daromad: 3 000 000 so'm</div>
+              <ul class="space-y-3 text-gray-200 text-xs sm:text-sm mb-8">
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Aniqlik: <strong>85–90%</strong></span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Kuniga <strong>150 tagacha</strong> signal</span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Faqat: <strong>«chicken road» va «mines»</strong></span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Koeffitsient filtri (<strong>1.5 dan 3.0 gacha</strong>)</span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span><strong>12/7</strong> ustuvor texnik yordam</span></li>
+                <li class="flex items-start gap-2.5 text-amber-300"><span>🎁</span><span>Bonus: bepul bankroll boshqaruvi ro'yxati</span></li>
+              </ul>
+            </div>
+            <button onclick="openConnectModal('PRO BOT', 500000)"
+              class="w-full py-3.5 rounded-2xl bg-white/10 hover:bg-amber-400 hover:text-black text-white font-extrabold text-sm transition cursor-pointer">
+              🟡 Pro Botni ulash (500 000 so'm) →
+            </button>
+          </div>
+
+          <!-- Tariff 3: ULTRA BOT (Highlighted Gold) -->
           <div class="glass-gold-border rounded-3xl p-7 sm:p-8 border-2 border-amber-500 relative flex flex-col justify-between">
             <div class="absolute -top-3.5 right-6 gold-gradient text-black text-xs font-black px-3.5 py-1 rounded-full shadow-lg">
-              ENG MASHHUR
+              ANIQLIK: 90–99%
             </div>
             <div>
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Maksimal natija</span>
-                <span class="text-xs bg-amber-500/20 px-2.5 py-1 rounded-lg text-amber-300 font-bold">6.0x VIP</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-rose-400">🔴 Ultra Bot</span>
+                <span class="text-xs bg-amber-500/20 px-2.5 py-1 rounded-lg text-amber-300 font-bold">Cheksiz AI</span>
               </div>
-              <h3 class="text-2xl font-extrabold mt-2">VIP O'YINCHILAR</h3>
-              <div class="text-3xl font-extrabold mt-4 mb-6 gold-text">Cheklanmagan <span class="text-sm font-normal text-gray-400">daromad</span></div>
-              <ul class="space-y-3.5 text-gray-200 text-sm mb-8">
-                <li class="flex items-center gap-2.5"><span>🔥</span><span>Shaxsiy VIP strategiya va yopiq signallar</span></li>
-                <li class="flex items-center gap-2.5"><span>🔥</span><span>Raxmon bilan 1-ga-1 individual ishlash</span></li>
-                <li class="flex items-center gap-2.5"><span>🔥</span><span>Oyiga $70 000 gacha natija ko'rsatgan klub</span></li>
-                <li class="flex items-center gap-2.5"><span>🔥</span><span>Tezkor va ustuvor pul yechish kafolati</span></li>
+              <h3 class="text-2xl font-extrabold mt-2">1 000 000 <span class="text-sm font-normal text-gray-400">so'm / oy</span></h3>
+              <div class="text-sm font-bold gold-text mt-1 mb-5 font-mono-code">Daromad: 6 000 000 so'm</div>
+              <ul class="space-y-2.5 text-gray-200 text-xs sm:text-sm mb-8">
+                <li class="flex items-start gap-2.5"><span>✅</span><span><strong>«chicken road» va «mines»</strong></span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Aniqlik: <strong>90–99%</strong></span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Cheksiz signallar</span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span>AI-tahlil + jonli signallar</span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Avtomatik tikish kuponlari</span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Shaxsiy menejer</span></li>
+                <li class="flex items-start gap-2.5"><span>✅</span><span>Yo'qotilgan signallarni chuqur tahlil qilish</span></li>
+                <li class="flex items-start gap-2.5 text-amber-300"><span>🎁</span><span><strong>Bonuslar:</strong><br/>— Yillik obunaga 30% chegirma<br/>— Top-kapperlar bashoratlari bilan maxsus Telegram kanali</span></li>
               </ul>
             </div>
-            <button onclick="openConnectModal('VIP O\'YINCHILAR', 2000000)"
-              class="w-full py-4 rounded-2xl gold-gradient gold-gradient-hover text-black font-extrabold text-sm shadow-xl shadow-amber-500/25 transition cursor-pointer">
-              💎 VIP safiga qo'shilish
-            </button>
-          </div>
-
-          <!-- Tariff 3: RASMIY KANAL -->
-          <div class="glass-panel rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Isbotlar va hisobot</span>
-                <span class="text-xs bg-sky-500/15 px-2.5 py-1 rounded-lg text-sky-300">Jonli efir</span>
-              </div>
-              <h3 class="text-2xl font-extrabold mt-2">RASMIY KANAL</h3>
-              <div class="text-3xl font-extrabold mt-4 mb-6">Bepul <span class="text-sm font-normal text-gray-400">obuna</span></div>
-              <ul class="space-y-3.5 text-gray-300 text-sm mb-8">
-                <li class="flex items-center gap-2.5"><span>📺</span><span>Har kunlik jonli video hisobotlar</span></li>
-                <li class="flex items-center gap-2.5"><span>📺</span><span>O'quvchilarning real to'lov cheklari</span></li>
-                <li class="flex items-center gap-2.5"><span>📺</span><span>Bepul ko'rsatmalar va yangiliklar</span></li>
-              </ul>
+            <div class="space-y-2">
+              <button onclick="openConnectModal('ULTRA BOT', 1000000)"
+                class="w-full py-4 rounded-2xl gold-gradient gold-gradient-hover text-black font-extrabold text-sm shadow-xl shadow-amber-500/25 transition cursor-pointer">
+                🔴 Ultra Botni ulash (1 000 000 so'm)
+              </button>
+              <a href="https://t.me/+nb_yAPpN3zI2ZTQy" target="_blank" rel="noopener noreferrer"
+                class="block text-center w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-sky-300 border border-sky-500/20 transition">
+                👇 Maxfiy kanal ↗
+              </a>
             </div>
-            <a href="https://t.me/+JALIqdMUvJQ2NDYy" target="_blank" rel="noopener noreferrer"
-              class="block text-center w-full py-3.5 rounded-2xl bg-sky-500/20 text-sky-300 hover:bg-sky-500 hover:text-white font-extrabold text-sm transition">
-              Kanalga o'tish 📺 ↗
-            </a>
           </div>
         </div>
       </div>
@@ -848,8 +901,9 @@
           <label class="block text-xs font-bold text-gray-300 mb-1.5">Tanlangan tarif</label>
           <select id="modalTariffSelect" onchange="updateModalTelegramLink()"
             class="bg-black/70 border border-white/15 focus:border-amber-500 outline-none px-4 py-3 rounded-xl w-full text-sm font-bold text-amber-300">
-            <option value="LIGHT TARIFI">LIGHT TARIFI (Kuniga 2 mln so'mgacha)</option>
-            <option value="VIP O'YINCHILAR">VIP O'YINCHILAR (Cheklanmagan daromad)</option>
+            <option value="🟢 Light Bot — 350 000 so'm / oy (1 500 000 so'm daromad)">🟢 Light Bot — 350 000 so'm / oy</option>
+            <option value="🟡 Pro Bot — 500 000 so'm / oy (3 000 000 so'm daromad)">🟡 Pro Bot — 500 000 so'm / oy</option>
+            <option value="🔴 Ultra Bot — 1 000 000 so'm / oy (6 000 000 so'm daromad)">🔴 Ultra Bot — 1 000 000 so'm / oy</option>
           </select>
         </div>
 
@@ -857,11 +911,11 @@
           <label class="block text-xs font-bold text-gray-300 mb-1.5">Boshlang'ich depozit miqdori</label>
           <select id="modalDepositSelect" onchange="updateModalTelegramLink()"
             class="bg-black/70 border border-white/15 focus:border-amber-500 outline-none px-4 py-3 rounded-xl w-full text-sm font-mono-code">
-            <option value="300 000 so'm">300 000 so'm</option>
-            <option value="500 000 so'm" selected>500 000 so'm</option>
-            <option value="1 000 000 so'm">1 000 000 so'm</option>
-            <option value="2 000 000 so'm">2 000 000 so'm</option>
-            <option value="5 000 000 so'm">5 000 000 so'm</option>
+            <option value="350 000 so'm">350 000 so'm</option>
+            <option value="500 000 so'm">500 000 so'm</option>
+            <option value="1 000 000 so'm" selected>1 000 000 so'm</option>
+            <option value="1 500 000 so'm">1 500 000 so'm</option>
+            <option value="3 000 000 so'm">3 000 000 so'm</option>
           </select>
         </div>
 
@@ -875,9 +929,13 @@
             class="block text-center w-full py-3.5 rounded-2xl gold-gradient gold-gradient-hover text-black font-extrabold text-sm shadow-lg shadow-amber-500/25 transition">
             💬 Raxmonga yozish (@Raxmon_Imomaliyev) ↗
           </a>
+          <a href="https://t.me/+nb_yAPpN3zI2ZTQy" target="_blank" rel="noopener noreferrer"
+            class="block text-center w-full py-3 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 font-bold text-xs transition">
+            👇 Maxfiy kanalga kirish ↗
+          </a>
           <a href="https://t.me/vip_botsng_bot" target="_blank" rel="noopener noreferrer"
             class="block text-center w-full py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition">
-            🤖 Avval botni ko'rish (@vip_botsng_bot) ↗
+            🤖 Botni ochish (@vip_botsng_bot) ↗
           </a>
         </div>
       </div>
@@ -926,9 +984,13 @@
     };
 
     let botState = JSON.parse(JSON.stringify(INITIAL_BOT_STATE));
-    let calcMultiplier = 4.5;
-    let calcTariffName = "VIP O'YINCHILAR";
+    let calcMultiplier = 7.0;
+    let calcTariffName = "🟡 Pro Bot — 500 000 so'm / oy (3 000 000 so'm daromad)";
     let simNextPushkaIndex = 1;
+
+    function formatUzs(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+    }
 
     // Toast Notification Helper
     function showToast(msg, variant = "success") {
@@ -971,32 +1033,11 @@
     }
 
     // =========================================================================
-    // CALCULATOR & SVG GROWTH CURVE LOGIC
+    // PROFIT CALCULATOR & SVG CHART LOGIC
     // =========================================================================
-    function formatUzs(amount) {
-      return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
-    }
-
-    function setCalcTariff(key, mult) {
-      calcMultiplier = mult;
-      calcTariffName = key === "light" ? "LIGHT TARIFI" : "VIP O'YINCHILAR";
-
-      ["light", "pro", "vip"].forEach(k => {
-        const btn = document.getElementById(`calc-btn-${k}`);
-        if (k === key) {
-          btn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold transition gold-gradient text-black mx-1";
-        } else {
-          btn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-gray-400 hover:text-white";
-        }
-      });
-
-      const pct = Math.round((mult - 1) * 100);
-      document.getElementById("calcBadgeMultiplier").textContent = `+${pct}% / kun`;
-      updateCalculator();
-    }
-
     function updateCalculator() {
       const slider = document.getElementById("calcSlider");
+      if (!slider) return;
       const deposit = parseInt(slider.value, 10);
       const daily = deposit * calcMultiplier;
       const weekly = daily * 7;
@@ -1007,23 +1048,57 @@
       document.getElementById("calcWeeklyDisplay").textContent = formatUzs(weekly);
       document.getElementById("calcMonthlyDisplay").textContent = formatUzs(monthly);
 
-      // Update SVG Curve smoothly based on multiplier
-      const endY = Math.max(22, 115 - (calcMultiplier * 14));
-      const midY = (140 + endY) / 2 + 12;
-      const lineD = `M 20 140 Q 175 ${midY}, 340 ${endY}`;
-      const areaD = `${lineD} L 340 145 L 20 145 Z`;
+      const pct = Math.round((calcMultiplier - 1) * 100);
+      document.getElementById("calcBadgeMultiplier").textContent = `+${pct}% / kun`;
 
-      document.getElementById("chartLinePath").setAttribute("d", lineD);
-      document.getElementById("chartAreaPath").setAttribute("d", areaD);
+      // Dynamic SVG 7-Day Growth Curve
+      const startY = 135;
+      const endY = Math.max(22, 130 - (calcMultiplier * 8.5));
+      const midX = 180;
+      const midY = startY - (startY - endY) * 0.36;
+
+      const linePath = `M 20 ${startY} Q ${midX} ${midY}, 340 ${endY}`;
+      const areaPath = `${linePath} L 340 140 L 20 140 Z`;
+
+      document.getElementById("chartLinePath").setAttribute("d", linePath);
+      document.getElementById("chartAreaPath").setAttribute("d", areaPath);
       document.getElementById("chartEndDot").setAttribute("cy", endY);
     }
 
-    document.getElementById("calcSlider").addEventListener("input", updateCalculator);
+    function setCalcTariff(key, mult, recommendedDeposit) {
+      calcMultiplier = mult;
+      if (key === "light") {
+        calcTariffName = "🟢 Light Bot — 350 000 so'm / oy (1 500 000 so'm daromad)";
+      } else if (key === "pro") {
+        calcTariffName = "🟡 Pro Bot — 500 000 so'm / oy (3 000 000 so'm daromad)";
+      } else {
+        calcTariffName = "🔴 Ultra Bot — 1 000 000 so'm / oy (6 000 000 so'm daromad)";
+      }
+
+      ["light", "pro", "ultra"].forEach(k => {
+        const btn = document.getElementById(`calc-btn-${k}`);
+        if (!btn) return;
+        if (k === key) {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold transition gold-gradient text-black mx-1";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-gray-400 hover:text-white";
+        }
+      });
+
+      if (recommendedDeposit) {
+        const slider = document.getElementById("calcSlider");
+        if (slider) slider.value = recommendedDeposit;
+      }
+
+      updateCalculator();
+    }
 
     function openConnectFromCalc() {
       const deposit = parseInt(document.getElementById("calcSlider").value, 10);
       openConnectModal(calcTariffName, deposit);
     }
+
+    document.getElementById("calcSlider").addEventListener("input", updateCalculator);
 
     // =========================================================================
     // QUICK CONNECT MODAL LOGIC
@@ -1033,19 +1108,29 @@
       const tariffSel = document.getElementById("modalTariffSelect");
       const depSel = document.getElementById("modalDepositSelect");
 
-      tariffSel.value = tariffName.includes("LIGHT") ? "LIGHT TARIFI" : "VIP O'YINCHILAR";
+      if (tariffName.toUpperCase().includes("LIGHT")) {
+        tariffSel.value = "🟢 Light Bot — 350 000 so'm / oy (1 500 000 so'm daromad)";
+      } else if (tariffName.toUpperCase().includes("PRO")) {
+        tariffSel.value = "🟡 Pro Bot — 500 000 so'm / oy (3 000 000 so'm daromad)";
+      } else {
+        tariffSel.value = "🔴 Ultra Bot — 1 000 000 so'm / oy (6 000 000 so'm daromad)";
+      }
 
-      // Match closest deposit option
-      const formattedDep = formatUzs(depositVal);
-      let matched = false;
-      for (let opt of depSel.options) {
-        if (opt.value === formattedDep) {
-          depSel.value = formattedDep;
-          matched = true;
-          break;
+      if (depositVal) {
+        const formatted = formatUzs(depositVal);
+        let matched = false;
+        for (let opt of depSel.options) {
+          if (opt.value === formatted) {
+            depSel.value = formatted;
+            matched = true;
+            break;
+          }
+        }
+        if (!matched) {
+          const customOpt = new Option(formatted, formatted, true, true);
+          depSel.add(customOpt);
         }
       }
-      if (!matched) depSel.value = "500 000 so'm";
 
       updateModalTelegramLink();
       modal.classList.remove("hidden");
@@ -1058,17 +1143,18 @@
     function updateModalTelegramLink() {
       const tariff = document.getElementById("modalTariffSelect").value;
       const deposit = document.getElementById("modalDepositSelect").value;
-      const msg = `Assalomu alaykum Raxmon! Men "${tariff}" ni ulamoqchiman. Boshlang'ich depozitim: ${deposit}.`;
+      const msg = `Assalomu alaykum Raxmon! Men "${tariff}" tarifini ulamoqchiman. Boshlang'ich depozitim: ${deposit}.`;
+
       document.getElementById("modalPreviewMessage").textContent = `"${msg}"`;
       document.getElementById("modalDirectRaxmonBtn").href = `https://t.me/Raxmon_Imomaliyev?text=${encodeURIComponent(msg)}`;
     }
 
     // =========================================================================
-    // TELEGRAM BOT SIMULATOR LOGIC (MIRRORS USER'S bot.py)
+    // TELEGRAM BOT SIMULATOR LOGIC
     // =========================================================================
     function getCurrentTimeStr() {
       const now = new Date();
-      return now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+      return now.toTimeString().slice(0, 5);
     }
 
     function appendUserMessage(text) {
@@ -1076,41 +1162,39 @@
       const div = document.createElement("div");
       div.className = "flex justify-end fade-in";
       div.innerHTML = `
-        <div class="tg-msg-out px-3.5 py-2 max-w-[80%] text-xs sm:text-sm text-white shadow">
+        <div class="tg-msg-out px-4 py-2 text-xs sm:text-sm text-white max-w-[80%] shadow">
           <span>${text}</span>
-          <span class="text-[10px] text-sky-200/70 ml-2 float-right mt-1">${getCurrentTimeStr()} ✓✓</span>
+          <span class="text-[10px] text-sky-200/70 ml-2 font-mono-code">${getCurrentTimeStr()} ✓✓</span>
         </div>
       `;
       feed.appendChild(div);
       feed.scrollTop = feed.scrollHeight;
     }
 
-    function appendPushkaMessage(item, indexLabel = "") {
+    function appendPushkaMessage(item, badgeText = "") {
       const feed = document.getElementById("simChatFeed");
       const div = document.createElement("div");
       div.className = "flex justify-start fade-in";
 
       const isVideo = item.type === "video";
-      const mediaBox = isVideo
-        ? `<div class="bg-black/75 rounded-xl p-5 text-center border border-white/10 relative overflow-hidden">
-             <div class="w-11 h-11 rounded-full gold-gradient text-black flex items-center justify-center mx-auto mb-2 font-black shadow-lg">▶</div>
-             <div class="text-xs font-mono-code text-amber-300 font-bold">pushki/${item.file}</div>
-             <div class="text-[11px] text-gray-400 mt-0.5">MP4 Video • HD</div>
+      const mediaPreview = isVideo
+        ? `<div class="bg-gradient-to-br from-slate-900 to-black rounded-xl p-5 text-center border border-amber-500/25 mb-2.5 relative">
+             <div class="w-12 h-12 rounded-full gold-gradient text-black flex items-center justify-center mx-auto text-lg font-black shadow-lg">▶</div>
+             <div class="text-xs font-mono-code text-amber-300 mt-2">🎬 ${item.file}</div>
+             <div class="text-[10px] text-gray-400">Video qo'llanma • HD</div>
            </div>`
-        : `<div class="bg-gradient-to-br from-amber-500/15 via-black/60 to-emerald-500/15 rounded-xl p-4 text-center border border-amber-500/20">
-             <div class="text-2xl mb-1">📸</div>
-             <div class="text-xs font-mono-code text-amber-300 font-bold">pushki/${item.file}</div>
-             <div class="text-[11px] text-gray-400 mt-0.5">Rasm (Photo)</div>
+        : `<div class="bg-gradient-to-br from-emerald-950/70 to-slate-900 rounded-xl p-4 text-center border border-emerald-500/25 mb-2.5">
+             <div class="text-2xl">📸</div>
+             <div class="text-xs font-mono-code text-emerald-300 mt-1">${item.file}</div>
+             <div class="text-[10px] text-gray-400">Natija va to'lov hisoboti</div>
            </div>`;
 
       div.innerHTML = `
-        <div class="tg-msg-in p-3 max-w-[88%] space-y-2.5 shadow-lg">
-          <div class="flex items-center justify-between text-[10px] text-gray-400 font-mono-code">
-            <span>${indexLabel || "Avto-xabar"}</span>
-            <span>${getCurrentTimeStr()}</span>
-          </div>
-          ${mediaBox}
+        <div class="tg-msg-in p-3.5 max-w-[88%] shadow-lg">
+          ${badgeText ? `<div class="text-[10px] font-mono-code text-amber-400 mb-1.5">${badgeText}</div>` : ""}
+          ${mediaPreview}
           <p class="text-xs sm:text-sm text-gray-100 leading-relaxed whitespace-pre-line">${item.text}</p>
+          <div class="text-right text-[10px] text-gray-400 mt-1.5 font-mono-code">${getCurrentTimeStr()}</div>
         </div>
       `;
       feed.appendChild(div);
@@ -1120,15 +1204,43 @@
     function appendMenuAndUzbekWelcome() {
       const feed = document.getElementById("simChatFeed");
       const div = document.createElement("div");
-      div.className = "space-y-2 max-w-[88%] fade-in";
+      div.className = "space-y-2 max-w-[92%] fade-in";
       div.innerHTML = `
-        <div class="tg-msg-in p-3 text-xs sm:text-sm text-gray-100">
-          Выберите нужный раздел:
+        <div class="tg-msg-in p-3.5 text-xs text-gray-100 space-y-2.5 leading-relaxed">
+          <div class="font-extrabold text-amber-300 text-sm">💳 ТАРИФҲО</div>
+          <div>
+            💰 Баланси Шумо: <span class="text-emerald-400 font-mono-code font-bold">29299500 сӯм</span><br/>
+            📊 Тарифи ҷорӣ: <span class="text-white font-bold">LIGHT</span>
+          </div>
+
+          <div class="border-t border-white/10 pt-2 space-y-1">
+            <div class="font-bold text-emerald-400">🟢 Light Bot — 350 000 so'm / oy</div>
+            <div>✅ Aniqlik: 75–80%<br/>✅ Kuniga 50 tagacha signal<br/>✅ Faqat: «chicken road»<br/>❌ Texnik yordam yo'q<br/>❌ Koeffitsient filtri yo'q</div>
+          </div>
+
+          <div class="border-t border-white/10 pt-2 space-y-1">
+            <div class="font-bold text-amber-300">🟡 Pro Bot — 500 000 so'm / oy</div>
+            <div>✅ Aniqlik: 85–90%<br/>✅ Kuniga 150 tagacha signal<br/>✅ Faqat: «chicken road» va «mines»<br/>✅ Koeffitsient filtri (1.5 dan 3.0 gacha)<br/>✅ 12/7 ustuvor texnik yordam<br/>🎁 Bonus: bepul bankroll boshqaruvi ro'yxati</div>
+          </div>
+
+          <div class="border-t border-white/10 pt-2 space-y-1">
+            <div class="font-bold text-rose-400">🔴 Ultra Bot — 1 000 000 so'm / oy</div>
+            <div>✅ «chicken road» va «mines»<br/>✅ Aniqlik: 90–99%<br/>✅ Cheksiz signallar<br/>✅ AI-tahlil + jonli signallar<br/>✅ Avtomatik tikish kuponlari<br/>✅ Shaxsiy menejer<br/>✅ Yo'qotilgan signallarni chuqur tahlil qilish<br/>🎁 Bonuslar:<br/>— Yillik obunaga 30% chegirma<br/>— Top-kapperlar bashoratlari bilan maxsus Telegram kanali</div>
+          </div>
+
+          <div class="border-t border-white/10 pt-2 text-sky-300 font-semibold">
+            👇 Maxfiy kanal: <a href="https://t.me/+nb_yAPpN3zI2ZTQy" target="_blank" class="underline">t.me/+nb_yAPpN3zI2ZTQy</a><br/>
+            <span class="text-gray-300">Тарифро интихоб кунед:</span>
+          </div>
         </div>
         <div class="grid grid-cols-1 gap-1.5">
           <a href="https://t.me/vip_botsng_bot" target="_blank" rel="noopener noreferrer"
             class="tg-inline-btn block text-center py-2 rounded-xl text-xs font-bold text-white">
             Бот ↗
+          </a>
+          <a href="https://t.me/+nb_yAPpN3zI2ZTQy" target="_blank" rel="noopener noreferrer"
+            class="tg-inline-btn block text-center py-2 rounded-xl text-xs font-bold text-sky-300">
+            👇 Maxfiy kanal ↗
           </a>
           <a href="https://t.me/+JALIqdMUvJQ2NDYy" target="_blank" rel="noopener noreferrer"
             class="tg-inline-btn block text-center py-2 rounded-xl text-xs font-bold text-white">
