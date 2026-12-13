@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP BOT SNG — Avtomatlashtirilgan Daromad Ekotizimi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #06080d;
+      --gold-primary: #f59e0b;
+      --gold-light: #fde68a;
+      --emerald-primary: #10b981;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Animated Ambient Glow Mesh */
+    @keyframes floatGlow {
+      0%, 100% { transform: translate(-50%, 0px) scale(1); opacity: 0.18; }
+      50% { transform: translate(-48%, 18px) scale(1.06); opacity: 0.26; }
+    }
+
+    .ambient-gold {
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.35) 0%, rgba(217, 119, 6, 0.08) 45%, transparent 70%);
+      animation: floatGlow 9s ease-in-out infinite;
+    }
+
+    .ambient-emerald {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.05) 50%, transparent 72%);
+      animation: floatGlow 12s ease-in-out infinite reverse;
+    }
+
+    /* Luxury Gradients & Glassmorphism */
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+    }
+
+    .gold-gradient-hover:hover {
+      background: linear-gradient(135deg, #fbbf24 0%, #fcd34d 50%, #f59e0b 100%);
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.78) 0%, rgba(10, 14, 23, 0.88) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7);
+    }
+
+    .glass-gold-border {
+      background: linear-gradient(180deg, rgba(24, 28, 42, 0.85) 0%, rgba(10, 13, 22, 0.94) 100%);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 40px -12px rgba(245, 158, 11, 0.22);
+    }
+
+    /* Infinite Marquee Ticker */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 32s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      height: 10px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      cursor: pointer;
+      border: 3px solid #06080d;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.85);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Telegram Phone Mockup */
+    .tg-wallpaper {
+      background-color: #0e1621;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    .tg-msg-in {
+      background: #182533;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px 16px 16px 4px;
+    }
+
+    .tg-msg-out {
+      background: #2b5278;
+      border-radius: 16px 16px 4px 16px;
+    }
+
+    .tg-inline-btn {
+      background: rgba(24, 37, 51, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.15s ease;
+    }
+
+    .tg-inline-btn:hover {
+      background: rgba(43, 82, 120, 0.7);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    /* Smooth Tab Reveal */
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-black">
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm"></div>
+
+  <!-- Live Payout Ticker Bar -->
+  <div class="bg-[#0a0e17] border-b border-white/10 py-2 overflow-hidden relative z-50">
+    <div class="ticker-track flex items-center gap-8 text-xs font-medium text-gray-300">
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>🔥 <strong class="text-white">Azizbek K.</strong> — +2 150 000 so'm sof foyda oldi</span></div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-400"></span><span>💎 <strong class="text-white">Doston R.</strong> — VIP o'yinchilar safiga qo'shildi</span></div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>⚡ <strong class="text-white">Malika S.</strong> — Light tarifidan +1 850 000 so'm yechib oldi</span></div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span><span>🚀 <strong class="text-white">Sardor T.</strong> — @vip_botsng_bot orqali 3 400 000 so'm ishladi</span></div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-400"></span><span>🏆 <strong class="text-white">Jamshid M.</strong> — VIP guruhda 1 haftada $4 200 natija</span></div>
+      <!-- Duplicate set for seamless loop -->
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>🔥 <strong class="text-white">Azizbek K.</strong> — +2 150 000 so'm sof foyda oldi</span></div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-400"></span><span>💎 <strong class="text-white">Doston R.</strong> — VIP o'yinchilar safiga qo'shildi</span></div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>⚡ <strong class="text-white">Malika S.</strong> — Light tarifidan +1 850 000 so'm yechib oldi</span></div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span><span>🚀 <strong class="text-white">Sardor T.</strong> — @vip_botsng_bot orqali 3 400 000 so'm ishladi</span></div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-400"></span><span>🏆 <strong class="text-white">Jamshid M.</strong> — VIP guruhda 1 haftada $4 200 natija</span></div>
+    </div>
+  </div>
+
+  <!-- Sticky Floating Header with 3-Tab Switcher -->
+  <header class="sticky top-0 z-40 bg-[#06080d]/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('landing')">
+        <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-black font-black text-base shadow-lg shadow-amber-500/25">
+          V
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight">VIP BOT <span class="gold-text">SNG</span></span>
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+          </div>
+          <div class="text-[10px] text-gray-400 font-mono-code">@vip_botsng_bot • v2.6</div>
+        </div>
+      </div>
+
+      <!-- 3-Tab Mode Switcher -->
+      <nav class="flex items-center bg-white/[0.04] p-1 rounded-2xl border border-white/10 order-3 lg:order-2 w-full lg:w-auto justify-between sm:justify-center gap-1">
+        <button id="nav-landing" onclick="switchTab('landing')"
+          class="flex-1 lg:flex-initial px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all gold-gradient text-black shadow-md">
+          🌐 Asosiy Sayt
+        </button>
+        <button id="nav-simulator" onclick="switchTab('simulator')"
+          class="flex-1 lg:flex-initial px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-300 hover:text-white transition-all flex items-center justify-center gap-1.5">
+          <span>📱 Bot Simulyatori</span>
+          <span class="hidden sm:inline-block text-[10px] bg-sky-500/20 text-sky-300 px-1.5 py-0.5 rounded-md">LIVE</span>
+        </button>
+        <button id="nav-admin" onclick="switchTab('admin')"
+          class="flex-1 lg:flex-initial px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-300 hover:text-white transition-all">
+          ⚙️ Admin Panel
+        </button>
+      </nav>
+
+      <!-- Quick Connect Action -->
+      <div class="order-2 lg:order-3 flex items-center gap-2">
+        <a href="https://t.me/+JALIqdMUvJQ2NDYy" target="_blank" rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-xs font-bold text-gray-200 transition">
+          <span>Kanal</span>
+          <span>📺</span>
+        </a>
+        <button onclick="openConnectModal('VIP O\'YINCHILAR', 1000000)"
+          class="gold-gradient gold-gradient-hover text-black font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 transition cursor-pointer">
+          🚀 Boshlash
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- TAB 1: ASOSIY SAYT (HIGH-CONVERTING UZBEK FINTECH LANDING PAGE)         -->
+  <!-- ======================================================================= -->
+  <main id="tab-landing" class="flex-1 fade-in">
+    <!-- Hero Section -->
+    <section class="relative pt-12 sm:pt-20 pb-16 px-4 overflow-hidden">
+      <div class="ambient-gold absolute top-0 left-1/2 w-[680px] h-[360px] rounded-full pointer-events-none"></div>
+      <div class="ambient-emerald absolute top-40 right-10 w-[400px] h-[300px] rounded-full pointer-events-none"></div>
+
+      <div class="max-w-5xl mx-auto text-center relative z-10">
+        <!-- Scarcity Pill -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-bold mb-7 shadow-lg shadow-amber-500/5">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+          </span>
+          <span>🔥 Bugun VIP guruhga kirish uchun atigi <span id="spotsCounter" class="underline decoration-amber-400">5 ta joy</span> qoldi</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-[1.12] tracking-tight mb-6">
+          Kredit va qarzlardan qutulib, <br class="hidden sm:block" />
+          <span class="gold-text">kuniga 2 000 000 so'mgacha</span> sof daromad oling
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-gray-400 text-base sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+          Sun'iy intellekt va avtomatlashtirilgan Telegram-bot algoritmi orqali hech qanday tajribasiz, telefoningizdan kunlik barqaror daromad olishni bugunoq boshlang.
+        </p>
+
+        <!-- Primary CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto">
+          <a href="https://t.me/vip_botsng_bot" target="_blank" rel="noopener noreferrer"
+            class="w-full sm:w-auto flex-1 gold-gradient gold-gradient-hover text-black font-extrabold text-base px-7 py-4 rounded-2xl shadow-xl shadow-amber-500/25 hover:scale-[1.02] transition flex items-center justify-center gap-2">
+            <span>🚀 Botni ishga tushirish</span>
+          </a>
+          <a href="https://t.me/Raxmon_Imomaliyev" target="_blank" rel="noopener noreferrer"
+            class="w-full sm:w-auto flex-1 glass-panel text-white font-bold text-base px-7 py-4 rounded-2xl hover:border-amber-400/50 transition flex items-center justify-center gap-2">
+            <span>💬 Raxmon bilan bog'lanish</span>
+          </a>
+        </div>
+
+        <!-- Secondary Simulator Trigger -->
+        <div class="mt-5">
+          <button onclick="switchTab('simulator')" class="text-xs sm:text-sm text-sky-400 hover:text-sky-300 font-semibold inline-flex items-center gap-1.5 transition">
+            <span>📱 Bot qanday ishlashini saytning o'zida jonli sinab ko'ring</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <!-- 3 Live KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mt-14">
+          <div class="glass-panel rounded-2xl p-5 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold gold-text">1 480+</div>
+            <div class="text-xs sm:text-sm text-gray-400 mt-1 font-medium">Faol foydalanuvchilar</div>
+          </div>
+          <div class="glass-gold-border rounded-2xl p-5 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">$70 000</div>
+            <div class="text-xs sm:text-sm text-gray-300 mt-1 font-medium">1 oylik rekord natija</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-5 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-white">24/7</div>
+            <div class="text-xs sm:text-sm text-gray-400 mt-1 font-medium">Avtomatik tizim</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Profit & Deposit Calculator with SVG Chart -->
+    <section class="py-12 px-4">
+      <div class="max-w-5xl mx-auto glass-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Interaktiv Hisob-Kitob</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Daromad va Depozit Kalkulyatori</h2>
+          </div>
+
+          <!-- Tariff Multiplier Toggle -->
+          <div class="flex items-center bg-black/50 p-1.5 rounded-2xl border border-white/10 self-start md:self-auto">
+            <button onclick="setCalcTariff('light', 3.5)" id="calc-btn-light"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-white/10 text-white">
+              Light (3.5x)
+            </button>
+            <button onclick="setCalcTariff('pro', 4.5)" id="calc-btn-pro"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition gold-gradient text-black mx-1">
+              Pro (4.5x)
+            </button>
+            <button onclick="setCalcTariff('vip', 6.0)" id="calc-btn-vip"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-gray-400 hover:text-white">
+              VIP (6.0x)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Controls & KPIs -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <div class="flex justify-between items-baseline mb-3">
+                <span class="text-sm font-semibold text-gray-300">Boshlang'ich depozit:</span>
+                <span id="calcDepositDisplay" class="text-2xl sm:text-3xl font-extrabold gold-text font-mono-code">500 000 so'm</span>
+              </div>
+              <input id="calcSlider" type="range" min="200000" max="10000000" step="100000" value="500000" class="w-full" />
+              <div class="flex justify-between text-[11px] text-gray-500 mt-2 font-mono-code">
+                <span>200 000</span>
+                <span>2 500 000</span>
+                <span>5 000 000</span>
+                <span>10 000 000</span>
+              </div>
+            </div>
+
+            <!-- 3 Profit Outputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="bg-black/50 border border-emerald-500/25 rounded-2xl p-4">
+                <div class="text-xs text-gray-400">Kunlik sof foyda:</div>
+                <div id="calcDailyDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1 font-mono-code">2 250 000 so'm</div>
+              </div>
+              <div class="bg-black/50 border border-amber-500/25 rounded-2xl p-4">
+                <div class="text-xs text-gray-400">Haftalik daromad:</div>
+                <div id="calcWeeklyDisplay" class="text-lg sm:text-xl font-extrabold gold-text mt-1 font-mono-code">15 750 000 so'm</div>
+              </div>
+              <div class="bg-black/50 border border-sky-500/25 rounded-2xl p-4">
+                <div class="text-xs text-gray-400">Oylik potensial:</div>
+                <div id="calcMonthlyDisplay" class="text-lg sm:text-xl font-extrabold text-sky-300 mt-1 font-mono-code">67 500 000 so'm</div>
+              </div>
+            </div>
+
+            <button onclick="openConnectFromCalc()"
+              class="w-full gold-gradient gold-gradient-hover text-black font-extrabold py-4 rounded-2xl shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+              <span>⚡ Ushbu sarmoya bilan tarifni ulash</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <!-- Right Dynamic SVG Growth Curve -->
+          <div class="lg:col-span-5 bg-black/50 border border-white/10 rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-gray-300">7 kunlik o'sish dinamikasi</span>
+              <span id="calcBadgeMultiplier" class="text-[11px] font-mono-code bg-emerald-500/15 text-emerald-400 px-2.5 py-0.5 rounded-full font-bold">+350% / kun</span>
+            </div>
+            <svg id="growthChartSvg" viewBox="0 0 360 180" class="w-full h-44 overflow-visible">
+              <defs>
+                <linearGradient id="chartAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.0" />
+                </linearGradient>
+                <linearGradient id="chartLineGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="100%" stop-color="#fbbf24" />
+                </linearGradient>
+              </defs>
+              <!-- Subtle Grid Lines -->
+              <line x1="20" y1="30" x2="340" y2="30" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+              <line x1="20" y1="85" x2="340" y2="85" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+              <line x1="20" y1="140" x2="340" y2="140" stroke="rgba(255,255,255,0.06)" />
+              <!-- Dynamic Area & Curve -->
+              <path id="chartAreaPath" d="" fill="url(#chartAreaGrad)" />
+              <path id="chartLinePath" d="" fill="none" stroke="url(#chartLineGrad)" stroke-width="3.5" stroke-linecap="round" />
+              <!-- End Point Dot -->
+              <circle id="chartEndDot" cx="340" cy="30" r="6" fill="#fbbf24" stroke="#06080d" stroke-width="2.5" />
+              <!-- Day Labels -->
+              <text x="20" y="165" fill="#6b7280" font-size="10" font-family="JetBrains Mono">1-kun</text>
+              <text x="165" y="165" fill="#6b7280" font-size="10" font-family="JetBrains Mono">4-kun</text>
+              <text x="308" y="165" fill="#fbbf24" font-size="10" font-weight="bold" font-family="JetBrains Mono">7-kun</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step "Qanday ishlaydi?" + Mini Embedded Telegram Widget -->
+    <section class="py-12 px-4">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Left 3 Steps -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-400">Oddiy 3 qadam</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">Tizim qanday ishlaydi?</h2>
+            <p class="text-gray-400 text-sm sm:text-base mt-2">Hech qanday murakkab sozlamalarsiz — barcha jarayon Telegram bot ichida avtomatlashtirilgan.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="glass-panel rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl gold-gradient text-black font-black flex items-center justify-center shrink-0">1</div>
+              <div>
+                <h3 class="font-bold text-base sm:text-lg">Botga kiring va /start bosing</h3>
+                <p class="text-gray-400 text-xs sm:text-sm mt-1">Rasmiy <a href="https://t.me/vip_botsng_bot" target="_blank" class="text-amber-400 underline">@vip_botsng_bot</a> manziliga o'ting va tizimning jonli ishlash videosini ko'ring.</p>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl gold-gradient text-black font-black flex items-center justify-center shrink-0">2</div>
+              <div>
+                <h3 class="font-bold text-base sm:text-lg">O'zingizga mos tarifni ulang</h3>
+                <p class="text-gray-400 text-xs sm:text-sm mt-1">Admin <a href="https://t.me/Raxmon_Imomaliyev" target="_blank" class="text-amber-400 underline">@Raxmon_Imomaliyev</a> bilan bog'lanib, Light yoki VIP tarifini faollashtiring.</p>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500 text-black font-black flex items-center justify-center shrink-0">3</div>
+              <div>
+                <h3 class="font-bold text-base sm:text-lg">Kunlik sof foydani kartangizga yechib oling</h3>
+                <p class="text-gray-400 text-xs sm:text-sm mt-1">Bot signallari asosida ishlang va daromadingizni Uzcard / Humo yoki kripto hamyonga tezkor chiqaring.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Mini Interactive Telegram Preview Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-gold-border rounded-3xl overflow-hidden shadow-2xl">
+            <div class="bg-[#17212b] px-4 py-3 flex items-center justify-between border-b border-white/10">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full gold-gradient flex items-center justify-center text-black font-black text-sm">VB</div>
+                <div>
+                  <div class="text-sm font-bold text-white flex items-center gap-1">
+                    <span>VIP BOT SNG</span>
+                    <span class="text-[10px] bg-sky-500/20 text-sky-300 px-1.5 py-0.5 rounded">bot</span>
+                  </div>
+                  <div class="text-[11px] text-emerald-400">online • @vip_botsng_bot</div>
+                </div>
+              </div>
+              <button onclick="switchTab('simulator')" class="text-xs bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg font-semibold transition">
+                To'liq ochish ↗
+              </button>
+            </div>
+
+            <div class="tg-wallpaper p-4 space-y-3">
+              <div class="tg-msg-in p-3.5 space-y-2.5">
+                <div class="bg-black/60 rounded-xl p-4 text-center border border-white/10 relative overflow-hidden">
+                  <div class="text-2xl mb-1">🎬</div>
+                  <div class="text-xs font-mono-code text-amber-300">1.mp4 • 00:42</div>
+                  <div class="text-[11px] text-gray-300 mt-1">Bot manashu tartibda ishlaydi</div>
+                </div>
+                <p class="text-xs text-gray-200 leading-relaxed">
+                  Botingiz a'lo darajada ishlayapti<br/>
+                  tarifni ulang va daromad olishni boshlang
+                </p>
+              </div>
+
+              <!-- Mini Inline Buttons -->
+              <div class="space-y-1.5">
+                <a href="https://t.me/vip_botsng_bot" target="_blank" rel="noopener noreferrer"
+                  class="tg-inline-btn block text-center py-2 rounded-xl text-xs font-bold text-white">
+                  Бот ↗
+                </a>
+                <a href="https://t.me/+JALIqdMUvJQ2NDYy" target="_blank" rel="noopener noreferrer"
+                  class="tg-inline-btn block text-center py-2 rounded-xl text-xs font-bold text-white">
+                  Mening kanalim 📺 ↗
+                </a>
+                <a href="https://t.me/Raxmon_Imomaliyev" target="_blank" rel="noopener noreferrer"
+                  class="tg-inline-btn block text-center py-2 rounded-xl text-xs font-bold text-amber-300">
+                  Raxmon ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Tariff Cards -->
+    <section class="py-14 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Tariflar va Imkoniyatlar</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">O'zingizga mos yo'nalishni tanlang</h2>
+          <p class="text-gray-400 max-w-xl mx-auto mt-2 text-sm sm:text-base">Har bir tarifda Raxmonning shaxsiy qo'llab-quvvatlovi va tayyor algoritm mavjud</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 items-stretch">
+          <!-- Tariff 1: LIGHT TARIFI -->
+          <div class="glass-panel rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Boshlang'ich</span>
+                <span class="text-xs bg-white/5 px-2.5 py-1 rounded-lg text-gray-300">3.5x algoritm</span>
+              </div>
+              <h3 class="text-2xl font-extrabold mt-2">LIGHT TARIFI</h3>
+              <div class="text-3xl font-extrabold mt-4 mb-6">2 000 000 <span class="text-sm font-normal text-gray-400">so'm/kunigacha</span></div>
+              <ul class="space-y-3.5 text-gray-300 text-sm mb-8">
+                <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span><span>Botga to'liq kirish huquqi</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span><span>Kredit va qarzlarni yopish strategiyasi</span></li>
+                <li class="flex items-center gap-2.5"><span class="text-emerald-400">✔</span><span>24/7 texnik yordam va video qo'llanma</span></li>
+              </ul>
+            </div>
+            <button onclick="openConnectModal('LIGHT TARIFI', 500000)"
+              class="w-full py-3.5 rounded-2xl bg-white/10 hover:bg-amber-500 hover:text-black font-extrabold text-sm transition cursor-pointer">
+              Light tarifini ulash →
+            </button>
+          </div>
+
+          <!-- Tariff 2: VIP O'YINCHILAR (Highlighted Gold) -->
+          <div class="glass-gold-border rounded-3xl p-7 sm:p-8 border-2 border-amber-500 relative flex flex-col justify-between">
+            <div class="absolute -top-3.5 right-6 gold-gradient text-black text-xs font-black px-3.5 py-1 rounded-full shadow-lg">
+              ENG MASHHUR
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Maksimal natija</span>
+                <span class="text-xs bg-amber-500/20 px-2.5 py-1 rounded-lg text-amber-300 font-bold">6.0x VIP</span>
+              </div>
+              <h3 class="text-2xl font-extrabold mt-2">VIP O'YINCHILAR</h3>
+              <div class="text-3xl font-extrabold mt-4 mb-6 gold-text">Cheklanmagan <span class="text-sm font-normal text-gray-400">daromad</span></div>
+              <ul class="space-y-3.5 text-gray-200 text-sm mb-8">
+                <li class="flex items-center gap-2.5"><span>🔥</span><span>Shaxsiy VIP strategiya va yopiq signallar</span></li>
+                <li class="flex items-center gap-2.5"><span>🔥</span><span>Raxmon bilan 1-ga-1 individual ishlash</span></li>
+                <li class="flex items-center gap-2.5"><span>🔥</span><span>Oyiga $70 000 gacha natija ko'rsatgan klub</span></li>
+                <li class="flex items-center gap-2.5"><span>🔥</span><span>Tezkor va ustuvor pul yechish kafolati</span></li>
+              </ul>
+            </div>
+            <button onclick="openConnectModal('VIP O\'YINCHILAR', 2000000)"
+              class="w-full py-4 rounded-2xl gold-gradient gold-gradient-hover text-black font-extrabold text-sm shadow-xl shadow-amber-500/25 transition cursor-pointer">
+              💎 VIP safiga qo'shilish
+            </button>
+          </div>
+
+          <!-- Tariff 3: RASMIY KANAL -->
+          <div class="glass-panel rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Isbotlar va hisobot</span>
+                <span class="text-xs bg-sky-500/15 px-2.5 py-1 rounded-lg text-sky-300">Jonli efir</span>
+              </div>
+              <h3 class="text-2xl font-extrabold mt-2">RASMIY KANAL</h3>
+              <div class="text-3xl font-extrabold mt-4 mb-6">Bepul <span class="text-sm font-normal text-gray-400">obuna</span></div>
+              <ul class="space-y-3.5 text-gray-300 text-sm mb-8">
+                <li class="flex items-center gap-2.5"><span>📺</span><span>Har kunlik jonli video hisobotlar</span></li>
+                <li class="flex items-center gap-2.5"><span>📺</span><span>O'quvchilarning real to'lov cheklari</span></li>
+                <li class="flex items-center gap-2.5"><span>📺</span><span>Bepul ko'rsatmalar va yangiliklar</span></li>
+              </ul>
+            </div>
+            <a href="https://t.me/+JALIqdMUvJQ2NDYy" target="_blank" rel="noopener noreferrer"
+              class="block text-center w-full py-3.5 rounded-2xl bg-sky-500/20 text-sky-300 hover:bg-sky-500 hover:text-white font-extrabold text-sm transition">
+              Kanalga o'tish 📺 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="py-12 px-4">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Ko'p beriladigan savollar</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Savollaringizga javoblar</h2>
+        </div>
+
+        <div class="space-y-3">
+          <details class="glass-panel rounded-2xl p-5 group" open>
+            <summary class="font-bold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between">
+              <span>1. Tajriba bo'lmasa ham ishlay olamanmi?</span>
+              <span class="text-amber-400 font-extrabold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-gray-400 text-xs sm:text-sm mt-3 leading-relaxed">
+              Ha, albatta. Bot barcha hisob-kitoblarni avtomatik tarzda bajaradi. Sizga faqat tayyor video qo'llanmani ko'rib, bot ko'rsatgan qadamlarni takrorlash kifoya.
+            </p>
+          </details>
+
+          <details class="glass-panel rounded-2xl p-5 group">
+            <summary class="font-bold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between">
+              <span>2. Daromadni qanday kartaga yechib olaman?</span>
+              <span class="text-amber-400 font-extrabold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-gray-400 text-xs sm:text-sm mt-3 leading-relaxed">
+              Ishlab topilgan mablag'larni istalgan O'zbekiston bank kartalariga (Uzcard, Humo) yoki xalqaro Visa/Mastercard hamda USDT kripto hamyonlariga 5–15 daqiqa ichida yechib olishingiz mumkin.
+            </p>
+          </details>
+
+          <details class="glass-panel rounded-2xl p-5 group">
+            <summary class="font-bold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between">
+              <span>3. Bot 24/7 ishlaydimi va qanday ulanaman?</span>
+              <span class="text-amber-400 font-extrabold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-gray-400 text-xs sm:text-sm mt-3 leading-relaxed">
+              Ha, tizim serverda 24/7 uzluksiz ishlaydi. Ulanish uchun <a href="https://t.me/vip_botsng_bot" target="_blank" class="text-amber-400 underline">@vip_botsng_bot</a> ga kiring yoki to'g'ridan-to'g'ri <a href="https://t.me/Raxmon_Imomaliyev" target="_blank" class="text-amber-400 underline">@Raxmon_Imomaliyev</a> ga yozing.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- TAB 2: TELEGRAM BOT SIMULATOR (EXACT FLOW FROM USER'S PYTHON CODE)      -->
+  <!-- ======================================================================= -->
+  <section id="tab-simulator" class="hidden flex-1 py-10 px-4 fade-in">
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Controls & Explanation -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="glass-panel rounded-3xl p-6 space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full">
+            <span>🤖 Jonli Bot Simulyatori</span>
+          </div>
+          <h2 class="text-2xl font-extrabold">Telegram Bot Qanday Ishlaydi?</h2>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            O'ng tarafdagi telefonda sizning <span class="text-white font-semibold">bot.py</span> kodingizdagi aniq mantiq ishlaydi:
+          </p>
+          <ul class="text-xs text-gray-300 space-y-2 bg-black/40 p-4 rounded-2xl border border-white/5 font-mono-code">
+            <li>1. /start → <span class="text-amber-300">1.mp4</span> video yuboriladi</li>
+            <li>2. Inline tugmalar (<span class="text-sky-300">Бот, Kanal, Raxmon</span>)</li>
+            <li>3. O'zbekcha xush kelibsiz xabari</li>
+            <li>4. Taymer har <span id="simIntervalLabel" class="text-emerald-400">7200</span> sek. da navbatdagi pushkani yuboradi</li>
+          </ul>
+
+          <div class="grid grid-cols-1 gap-2.5 pt-2">
+            <button onclick="simTriggerStart()"
+              class="w-full gold-gradient gold-gradient-hover text-black font-extrabold py-3.5 rounded-2xl text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer">
+              ▶️ /start buyrug'ini yuborish
+            </button>
+            <button onclick="simSendNextPushka()"
+              class="w-full bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 font-extrabold py-3.5 rounded-2xl text-sm transition cursor-pointer">
+              ⏭️ Keyingi xabarni sinash (Pushka)
+            </button>
+            <button onclick="simClearChat()"
+              class="w-full bg-white/5 hover:bg-white/10 text-gray-400 font-semibold py-2.5 rounded-xl text-xs transition cursor-pointer">
+              🧹 Chatni tozalash
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Mobile Telegram Chat Window -->
+      <div class="lg:col-span-7 flex justify-center">
+        <div class="w-full max-w-md glass-gold-border rounded-[2.2rem] overflow-hidden shadow-2xl border-2 border-white/15">
+          <!-- Phone Status Bar -->
+          <div class="bg-[#17212b] px-5 pt-2.5 pb-1 flex justify-between items-center text-[11px] text-gray-400 font-mono-code">
+            <span>05:50</span>
+            <span class="w-20 h-4 bg-black rounded-full"></span>
+            <span>5G • 100%</span>
+          </div>
+
+          <!-- Telegram App Header -->
+          <div class="bg-[#17212b] px-4 py-3 flex items-center justify-between border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center text-black font-black text-base">VB</div>
+              <div>
+                <div class="font-bold text-sm text-white flex items-center gap-1.5">
+                  <span>VIP BOT SNG</span>
+                  <span class="text-[10px] bg-sky-500/20 text-sky-300 px-1.5 py-0.5 rounded font-mono-code">bot</span>
+                </div>
+                <div id="simTypingStatus" class="text-xs text-sky-400">bot • @vip_botsng_bot</div>
+              </div>
+            </div>
+            <a href="https://t.me/vip_botsng_bot" target="_blank" rel="noopener noreferrer"
+              class="text-xs bg-sky-500 text-white font-bold px-3 py-1.5 rounded-xl hover:bg-sky-400 transition">
+              Telegramda ochish
+            </a>
+          </div>
+
+          <!-- Chat Messages Feed -->
+          <div id="simChatFeed" class="tg-wallpaper h-[460px] overflow-y-auto p-4 space-y-3.5 scroll-smooth">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Bottom Simulated Input Bar -->
+          <div class="bg-[#17212b] p-3 border-t border-white/10 flex items-center gap-2">
+            <button onclick="simTriggerStart()"
+              class="bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-mono-code text-xs font-bold px-3 py-2 rounded-xl transition">
+              /start
+            </button>
+            <div class="flex-1 bg-[#0e1621] text-gray-400 text-xs px-3.5 py-2.5 rounded-xl border border-white/5">
+              Xabar yozing yoki tugmani bosing...
+            </div>
+            <button onclick="simSendNextPushka()"
+              class="w-9 h-9 rounded-xl gold-gradient text-black flex items-center justify-center font-black text-sm">
+              ➤
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- TAB 3: ADMIN PANEL (BOT BROADCAST & PUSHKI_DATA MANAGER)                -->
+  <!-- ======================================================================= -->
+  <section id="tab-admin" class="hidden flex-1 py-10 px-4 fade-in">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <!-- Admin Header -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-mono-code">PUSHKI_DATA & INTERVAL_SECONDS</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-amber-400">🤖 Telegram Bot Boshqaruv Paneli</h1>
+          <p class="text-gray-400 text-sm mt-1">Avtomatik yuboriladigan xabarlar ro'yxatini tahrirlang va bot uchun tayyor kodni yuklab oling</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="downloadJsonConfig()"
+            class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-bold text-xs sm:text-sm transition cursor-pointer">
+            📥 pushki_config.json
+          </button>
+          <button onclick="copyPythonCode()"
+            class="px-4 py-2.5 rounded-xl gold-gradient text-black font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer">
+            📋 Python kodni nusxalash
+          </button>
+        </div>
+      </div>
+
+      <!-- Interval Settings Card -->
+      <div class="glass-panel rounded-3xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-extrabold text-base sm:text-lg">⏱️ Yuborish oralig'i (<code class="text-amber-300 font-mono-code">INTERVAL_SECONDS</code>)</h2>
+          <p class="text-xs text-gray-400 mt-1">Har bir foydalanuvchiga navbatdagi pushka qancha vaqtdan keyin yuborilishini belgilang</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="setAdminInterval(1800)" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold border border-white/10">30 min</button>
+          <button type="button" onclick="setAdminInterval(3600)" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold border border-white/10">1 soat</button>
+          <button type="button" onclick="setAdminInterval(7200)" class="px-3 py-2 rounded-xl bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/40">2 soat (7200s)</button>
+          <div class="flex items-center gap-2">
+            <input id="adminIntervalInput" type="number" min="10" value="7200"
+              class="bg-black/60 border border-white/15 focus:border-amber-500 outline-none px-3.5 py-2 rounded-xl w-28 font-mono-code font-bold text-amber-300 text-sm" />
+            <button type="button" onclick="saveAdminIntervalFromInput()"
+              class="gold-gradient text-black font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+              Saqlash
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add / Edit Pushka Form -->
+      <form id="adminPushkaForm" onsubmit="handleAdminSaveItem(event)" class="glass-panel rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 id="adminFormTitle" class="text-lg font-extrabold">➕ Yangi xabar (pushka) qo'shish</h2>
+          <button type="button" id="adminCancelEditBtn" onclick="cancelEditItem()" class="hidden text-xs text-gray-400 hover:text-white underline">
+            Bekor qilish
+          </button>
+        </div>
+
+        <input type="hidden" id="editItemIndex" value="-1" />
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-300 mb-1.5">Media turi</label>
+            <select id="adminMediaType"
+              class="bg-black/60 border border-white/15 focus:border-amber-500 outline-none px-4 py-3 rounded-xl w-full text-sm">
+              <option value="photo">Rasm (Photo — .jpg / .png)</option>
+              <option value="video">Video (MP4 — .mp4)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-300 mb-1.5">Fayl nomi (<code class="text-amber-300">pushki/</code> papkasida)</label>
+            <div class="flex gap-2">
+              <input id="adminFileName" type="text" placeholder="Masalan: 5.jpg yoki bonus.mp4" required
+                class="bg-black/60 border border-white/15 focus:border-amber-500 outline-none px-4 py-3 rounded-xl w-full text-sm font-mono-code" />
+              <label class="cursor-pointer bg-white/10 hover:bg-white/15 px-3.5 py-3 rounded-xl text-xs font-bold flex items-center shrink-0 transition">
+                📁 Tanlash
+                <input type="file" id="adminFilePicker" class="hidden" onchange="handleAdminFileSelect(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1.5">Xabar matni (o'zbek tilida)</label>
+          <textarea id="adminCaptionText" rows="3" placeholder="Xabar matnini yozing..." required
+            class="bg-black/60 border border-white/15 focus:border-amber-500 outline-none p-4 rounded-xl w-full text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" id="adminSubmitBtn"
+            class="bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold px-6 py-3 rounded-xl text-sm transition shadow-lg shadow-emerald-500/20 cursor-pointer">
+            ➕ Ro'yxatga qo'shish
+          </button>
+        </div>
+      </form>
+
+      <!-- Active Pushki List -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-lg font-extrabold">Hozirgi PUSHKI_DATA ro'yxati (<span id="adminItemsCount">4</span> ta)</h2>
+          <button onclick="resetAllAdminData()" class="text-xs text-gray-400 hover:text-amber-400 underline">
+            Standart holatga qaytarish
+          </button>
+        </div>
+
+        <div id="adminPushkiList" class="space-y-3">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Live Code Preview Box -->
+      <div class="glass-panel rounded-3xl p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono-code">bot.py uchun tayyor PUSHKI_DATA kodi</span>
+          <button onclick="copyPythonCode()" class="text-xs bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-lg font-bold">
+            📋 Nusxa olish
+          </button>
+        </div>
+        <pre id="pythonCodeOutput" class="bg-black/80 border border-white/10 rounded-2xl p-4 text-xs text-emerald-300 font-mono-code overflow-x-auto leading-relaxed"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- QUICK CONNECT MODAL (ONE-CLICK TELEGRAM LAUNCHER WITH PREFILLED TEXT)   -->
+  <!-- ======================================================================= -->
+  <div id="connectModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-gold-border rounded-3xl max-w-md w-full p-6 sm:p-8 relative fade-in">
+      <button onclick="closeConnectModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300 font-bold">
+        ✕
+      </button>
+
+      <div class="inline-flex items-center gap-2 text-xs font-extrabold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full mb-3">
+        <span>⚡ Tezkor Ulanish</span>
+      </div>
+
+      <h3 class="text-2xl font-extrabold">Tarifni faollashtirish</h3>
+      <p class="text-gray-400 text-xs sm:text-sm mt-1">Ma'lumotlarni tanlang va bir tugma bilan Raxmonga tayyor xabar yuboring</p>
+
+      <div class="space-y-4 mt-6">
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1.5">Tanlangan tarif</label>
+          <select id="modalTariffSelect" onchange="updateModalTelegramLink()"
+            class="bg-black/70 border border-white/15 focus:border-amber-500 outline-none px-4 py-3 rounded-xl w-full text-sm font-bold text-amber-300">
+            <option value="LIGHT TARIFI">LIGHT TARIFI (Kuniga 2 mln so'mgacha)</option>
+            <option value="VIP O'YINCHILAR">VIP O'YINCHILAR (Cheklanmagan daromad)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1.5">Boshlang'ich depozit miqdori</label>
+          <select id="modalDepositSelect" onchange="updateModalTelegramLink()"
+            class="bg-black/70 border border-white/15 focus:border-amber-500 outline-none px-4 py-3 rounded-xl w-full text-sm font-mono-code">
+            <option value="300 000 so'm">300 000 so'm</option>
+            <option value="500 000 so'm" selected>500 000 so'm</option>
+            <option value="1 000 000 so'm">1 000 000 so'm</option>
+            <option value="2 000 000 so'm">2 000 000 so'm</option>
+            <option value="5 000 000 so'm">5 000 000 so'm</option>
+          </select>
+        </div>
+
+        <div class="bg-black/50 border border-white/10 rounded-xl p-3">
+          <div class="text-[11px] text-gray-400 mb-1">Yuboriladigan xabar matni:</div>
+          <p id="modalPreviewMessage" class="text-xs text-gray-200 italic"></p>
+        </div>
+
+        <div class="space-y-2.5 pt-2">
+          <a id="modalDirectRaxmonBtn" href="https://t.me/Raxmon_Imomaliyev" target="_blank" rel="noopener noreferrer"
+            class="block text-center w-full py-3.5 rounded-2xl gold-gradient gold-gradient-hover text-black font-extrabold text-sm shadow-lg shadow-amber-500/25 transition">
+            💬 Raxmonga yozish (@Raxmon_Imomaliyev) ↗
+          </a>
+          <a href="https://t.me/vip_botsng_bot" target="_blank" rel="noopener noreferrer"
+            class="block text-center w-full py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition">
+            🤖 Avval botni ko'rish (@vip_botsng_bot) ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8 px-4 text-center text-xs text-gray-500 mt-14">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>© 2026 <strong class="text-gray-300">VIP BOT SNG</strong>. Barcha huquqlar himoyalangan.</div>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="https://t.me/vip_botsng_bot" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">@vip_botsng_bot</a>
+        <a href="https://t.me/+JALIqdMUvJQ2NDYy" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">Mening kanalim 📺</a>
+        <a href="https://t.me/Raxmon_Imomaliyev" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">@Raxmon_Imomaliyev</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    // Initial PUSHKI_DATA and INTERVAL_SECONDS matching the user's Python bot
+    const INITIAL_BOT_STATE = {
+      interval: 7200,
+      items: [
+        {
+          type: "video",
+          file: "1.mp4",
+          text: "Bot manashu tartibda ishlaydi"
+        },
+        {
+          type: "photo",
+          file: "2.jpg",
+          text: "Salom yaxshi mi siz ? kreditlarni to'lashga qiynalyapsiz mi ? unda men yaratgan bot yordamida o'zingizni xayotingizni o'zgartiring Light tarifi bilan 1 kunda 2 milliongacha sof foyda olishingiz mumkin agar botni olmoqchi bo'lsangiz menga yozing"
+        },
+        {
+          type: "photo",
+          file: "3.jpg",
+          text: "siz xam shunaqa ko'p pull ishlamoqchi mi siz ? bu yerda qo'limda next 70 ming dollor men bu pulni 1 oyda ishlab topdim sizn xam shunaqa pul ishlamoqchi bo'lsangiz menga yozing"
+        },
+        {
+          type: "photo",
+          file: "4.jpg",
+          text: "endi dam olishga ketayapman siz xam ketmoqchi bo'lsangiz vip o'yinchilar safiga qo'shiling u uchun menga yozing"
+        }
+      ]
+    };
+
+    let botState = JSON.parse(JSON.stringify(INITIAL_BOT_STATE));
+    let calcMultiplier = 4.5;
+    let calcTariffName = "VIP O'YINCHILAR";
+    let simNextPushkaIndex = 1;
+
+    // Toast Notification Helper
+    function showToast(msg, variant = "success") {
+      const stack = document.getElementById("toastStack");
+      const el = document.createElement("div");
+      const accent = variant === "success" ? "border-emerald-500/50 text-emerald-300" : "border-amber-500/50 text-amber-300";
+      el.className = `glass-panel ${accent} px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow-2xl transition-all duration-300`;
+      el.innerHTML = `<span>${variant === "success" ? "✅" : "⚡"}</span><span>${msg}</span>`;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    // 3-Tab Navigation Controller
+    function switchTab(tabName) {
+      const tabs = ["landing", "simulator", "admin"];
+      tabs.forEach(t => {
+        const view = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          view.classList.remove("hidden");
+          btn.className = "flex-1 lg:flex-initial px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all gold-gradient text-black shadow-md flex items-center justify-center gap-1.5";
+        } else {
+          view.classList.add("hidden");
+          btn.className = "flex-1 lg:flex-initial px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-gray-300 hover:text-white transition-all flex items-center justify-center gap-1.5";
+        }
+      });
+
+      if (tabName === "simulator") {
+        document.getElementById("simIntervalLabel").textContent = botState.interval;
+        if (!document.getElementById("simChatFeed").children.length) {
+          simTriggerStart();
+        }
+      } else if (tabName === "admin") {
+        renderAdminView();
+      }
+    }
+
+    // =========================================================================
+    // CALCULATOR & SVG GROWTH CURVE LOGIC
+    // =========================================================================
+    function formatUzs(amount) {
+      return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+    }
+
+    function setCalcTariff(key, mult) {
+      calcMultiplier = mult;
+      calcTariffName = key === "light" ? "LIGHT TARIFI" : "VIP O'YINCHILAR";
+
+      ["light", "pro", "vip"].forEach(k => {
+        const btn = document.getElementById(`calc-btn-${k}`);
+        if (k === key) {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold transition gold-gradient text-black mx-1";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-gray-400 hover:text-white";
+        }
+      });
+
+      const pct = Math.round((mult - 1) * 100);
+      document.getElementById("calcBadgeMultiplier").textContent = `+${pct}% / kun`;
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const slider = document.getElementById("calcSlider");
+      const deposit = parseInt(slider.value, 10);
+      const daily = deposit * calcMultiplier;
+      const weekly = daily * 7;
+      const monthly = daily * 30;
+
+      document.getElementById("calcDepositDisplay").textContent = formatUzs(deposit);
+      document.getElementById("calcDailyDisplay").textContent = formatUzs(daily);
+      document.getElementById("calcWeeklyDisplay").textContent = formatUzs(weekly);
+      document.getElementById("calcMonthlyDisplay").textContent = formatUzs(monthly);
+
+      // Update SVG Curve smoothly based on multiplier
+      const endY = Math.max(22, 115 - (calcMultiplier * 14));
+      const midY = (140 + endY) / 2 + 12;
+      const lineD = `M 20 140 Q 175 ${midY}, 340 ${endY}`;
+      const areaD = `${lineD} L 340 145 L 20 145 Z`;
+
+      document.getElementById("chartLinePath").setAttribute("d", lineD);
+      document.getElementById("chartAreaPath").setAttribute("d", areaD);
+      document.getElementById("chartEndDot").setAttribute("cy", endY);
+    }
+
+    document.getElementById("calcSlider").addEventListener("input", updateCalculator);
+
+    function openConnectFromCalc() {
+      const deposit = parseInt(document.getElementById("calcSlider").value, 10);
+      openConnectModal(calcTariffName, deposit);
+    }
+
+    // =========================================================================
+    // QUICK CONNECT MODAL LOGIC
+    // =========================================================================
+    function openConnectModal(tariffName, depositVal) {
+      const modal = document.getElementById("connectModal");
+      const tariffSel = document.getElementById("modalTariffSelect");
+      const depSel = document.getElementById("modalDepositSelect");
+
+      tariffSel.value = tariffName.includes("LIGHT") ? "LIGHT TARIFI" : "VIP O'YINCHILAR";
+
+      // Match closest deposit option
+      const formattedDep = formatUzs(depositVal);
+      let matched = false;
+      for (let opt of depSel.options) {
+        if (opt.value === formattedDep) {
+          depSel.value = formattedDep;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) depSel.value = "500 000 so'm";
+
+      updateModalTelegramLink();
+      modal.classList.remove("hidden");
+    }
+
+    function closeConnectModal() {
+      document.getElementById("connectModal").classList.add("hidden");
+    }
+
+    function updateModalTelegramLink() {
+      const tariff = document.getElementById("modalTariffSelect").value;
+      const deposit = document.getElementById("modalDepositSelect").value;
+      const msg = `Assalomu alaykum Raxmon! Men "${tariff}" ni ulamoqchiman. Boshlang'ich depozitim: ${deposit}.`;
+      document.getElementById("modalPreviewMessage").textContent = `"${msg}"`;
+      document.getElementById("modalDirectRaxmonBtn").href = `https://t.me/Raxmon_Imomaliyev?text=${encodeURIComponent(msg)}`;
+    }
+
+    // =========================================================================
+    // TELEGRAM BOT SIMULATOR LOGIC (MIRRORS USER'S bot.py)
+    // =========================================================================
+    function getCurrentTimeStr() {
+      const now = new Date();
+      return now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+    }
+
+    function appendUserMessage(text) {
+      const feed = document.getElementById("simChatFeed");
+      const div = document.createElement("div");
+      div.className = "flex justify-end fade-in";
+      div.innerHTML = `
+        <div class="tg-msg-out px-3.5 py-2 max-w-[80%] text-xs sm:text-sm text-white shadow">
+          <span>${text}</span>
+          <span class="text-[10px] text-sky-200/70 ml-2 float-right mt-1">${getCurrentTimeStr()} ✓✓</span>
+        </div>
+      `;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function appendPushkaMessage(item, indexLabel = "") {
+      const feed = document.getElementById("simChatFeed");
+      const div = document.createElement("div");
+      div.className = "flex justify-start fade-in";
+
+      const isVideo = item.type === "video";
+      const mediaBox = isVideo
+        ? `<div class="bg-black/75 rounded-xl p-5 text-center border border-white/10 relative overflow-hidden">
+             <div class="w-11 h-11 rounded-full gold-gradient text-black flex items-center justify-center mx-auto mb-2 font-black shadow-lg">▶</div>
+             <div class="text-xs font-mono-code text-amber-300 font-bold">pushki/${item.file}</div>
+             <div class="text-[11px] text-gray-400 mt-0.5">MP4 Video • HD</div>
+           </div>`
+        : `<div class="bg-gradient-to-br from-amber-500/15 via-black/60 to-emerald-500/15 rounded-xl p-4 text-center border border-amber-500/20">
+             <div class="text-2xl mb-1">📸</div>
+             <div class="text-xs font-mono-code text-amber-300 font-bold">pushki/${item.file}</div>
+             <div class="text-[11px] text-gray-400 mt-0.5">Rasm (Photo)</div>
+           </div>`;
+
+      div.innerHTML = `
+        <div class="tg-msg-in p-3 max-w-[88%] space-y-2.5 shadow-lg">
+          <div class="flex items-center justify-between text-[10px] text-gray-400 font-mono-code">
+            <span>${indexLabel || "Avto-xabar"}</span>
+            <span>${getCurrentTimeStr()}</span>
+          </div>
+          ${mediaBox}
+          <p class="text-xs sm:text-sm text-gray-100 leading-relaxed whitespace-pre-line">${item.text}</p>
+        </div>
+      `;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function appendMenuAndUzbekWelcome() {
+      const feed = document.getElementById("simChatFeed");
+      const div = document.createElement("div");
+      div.className = "space-y-2 max-w-[88%] fade-in";
+      div.innerHTML = `
+        <div class="tg-msg-in p-3 text-xs sm:text-sm text-gray-100">
+          Выберите нужный раздел:
+        </div>
+        <div class="grid grid-cols-1 gap-1.5">
+          <a href="https://t.me/vip_botsng_bot" target="_blank" rel="noopener noreferrer"
+            class="tg-inline-btn block text-center py-2 rounded-xl text-xs font-bold text-white">
+            Бот ↗
+          </a>
+          <a href="https://t.me/+JALIqdMUvJQ2NDYy" target="_blank" rel="noopener noreferrer"
+            class="tg-inline-btn block text-center py-2 rounded-xl text-xs font-bold text-white">
+            Mening kanalim📺 ↗
+          </a>
+          <a href="https://t.me/Raxmon_Imomaliyev" target="_blank" rel="noopener noreferrer"
+            class="tg-inline-btn block text-center py-2 rounded-xl text-xs font-bold text-amber-300">
+            Raxmon ↗
+          </a>
+        </div>
+        <div class="tg-msg-in p-3 text-xs sm:text-sm text-emerald-300 font-medium leading-relaxed">
+          Botingiz a'lo darajada ishlayapti<br/>
+          tarifni ulang va daromad olishni<br/>
+          boshlang
+        </div>
+      `;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function simTriggerStart() {
+      appendUserMessage("/start");
+      const statusEl = document.getElementById("simTypingStatus");
+      statusEl.textContent = "video yubormoqda...";
+
+      setTimeout(() => {
+        if (botState.items.length > 0) {
+          appendPushkaMessage(botState.items[0], "1-qadam • /start");
+        }
+        appendMenuAndUzbekWelcome();
+        simNextPushkaIndex = botState.items.length > 1 ? 1 : 0;
+        statusEl.textContent = `taymer faol (har ${botState.interval}s)`;
+      }, 350);
+    }
+
+    function simSendNextPushka() {
+      if (!botState.items.length) {
+        showToast("PUSHKI_DATA bo'sh! Admin paneldan xabar qo'shing.", "info");
+        return;
+      }
+      const idx = simNextPushkaIndex % botState.items.length;
+      appendPushkaMessage(botState.items[idx], `Taymer #${idx + 1} (${botState.interval}s)`);
+      simNextPushkaIndex = (idx + 1) % botState.items.length;
+    }
+
+    function simClearChat() {
+      document.getElementById("simChatFeed").innerHTML = "";
+    }
+
+    function testPushkaInSimulator(idx) {
+      switchTab("simulator");
+      setTimeout(() => {
+        appendPushkaMessage(botState.items[idx], `Admin Test #${idx + 1}`);
+      }, 200);
+    }
+
+    // =========================================================================
+    // ADMIN PANEL LOGIC (CRUD + PYTHON & JSON GENERATOR)
+    // =========================================================================
+    function renderAdminView() {
+      document.getElementById("adminIntervalInput").value = botState.interval;
+      document.getElementById("adminItemsCount").textContent = botState.items.length;
+
+      const listEl = document.getElementById("adminPushkiList");
+      if (!botState.items.length) {
+        listEl.innerHTML = `<div class="glass-panel rounded-2xl p-8 text-center text-gray-400 text-sm">Ro'yxat bo'sh. Yuqoridagi forma orqali yangi pushka qo'shing.</div>`;
+      } else {
+        listEl.innerHTML = botState.items.map((item, idx) => `
+          <div class="glass-panel rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start gap-4 hover:border-amber-500/40 transition">
+            <div class="space-y-1.5 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-lg ${item.type === 'video' ? 'bg-purple-500/20 text-purple-300' : 'bg-amber-500/20 text-amber-300'}">
+                  ${item.type}
+                </span>
+                <span class="text-xs font-mono-code text-gray-300 bg-black/50 px-2.5 py-0.5 rounded-lg border border-white/5">pushki/${item.file}</span>
+                <span class="text-xs text-gray-500 font-mono-code">#${idx + 1}</span>
+              </div>
+              <p class="text-sm text-gray-200 leading-relaxed pt-1">${item.text}</p>
+            </div>
+
+            <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+              <button onclick="testPushkaInSimulator(${idx})"
+                class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-xs font-bold transition">
+                📱 Test
+              </button>
+              <button onclick="startEditItem(${idx})"
+                class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-amber-300 text-xs font-bold transition">
+                ✏️ Tahrirlash
+              </button>
+              <button onclick="deleteAdminItem(${idx})"
+                class="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-bold transition">
+                🗑️
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      generatePythonSnippet();
+    }
+
+    function setAdminInterval(sec) {
+      botState.interval = sec;
+      document.getElementById("adminIntervalInput").value = sec;
+      generatePythonSnippet();
+      showToast(`INTERVAL_SECONDS = ${sec} soniya qilib belgilandi`);
+    }
+
+    function saveAdminIntervalFromInput() {
+      const val = parseInt(document.getElementById("adminIntervalInput").value, 10);
+      if (val && val >= 10) {
+        setAdminInterval(val);
+      }
+    }
+
+    function handleAdminFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById("adminFileName").value = file.name;
+      if (file.type.startsWith("video/")) {
+        document.getElementById("adminMediaType").value = "video";
+      } else if (file.type.startsWith("image/")) {
+        document.getElementById("adminMediaType").value = "photo";
+      }
+    }
+
+    function handleAdminSaveItem(e) {
+      e.preventDefault();
+      const editIdx = parseInt(document.getElementById("editItemIndex").value, 10);
+      const type = document.getElementById("adminMediaType").value;
+      const file = document.getElementById("adminFileName").value.trim();
+      const text = document.getElementById("adminCaptionText").value.trim();
+
+      if (!file || !text) return;
+
+      if (editIdx >= 0) {
+        botState.items[editIdx] = { type, file, text };
+        showToast("Xabar muvaffaqiyatli yangilandi!");
+      } else {
+        botState.items.push({ type, file, text });
+        showToast("Yangi xabar PUSHKI_DATA ga qo'shildi!");
+      }
+
+      cancelEditItem();
+      renderAdminView();
+    }
+
+    function startEditItem(idx) {
+      const item = botState.items[idx];
+      document.getElementById("editItemIndex").value = idx;
+      document.getElementById("adminMediaType").value = item.type;
+      document.getElementById("adminFileName").value = item.file;
+      document.getElementById("adminCaptionText").value = item.text;
+
+      document.getElementById("adminFormTitle").textContent = `✏️ #${idx + 1} xabarni tahrirlash`;
+      document.getElementById("adminSubmitBtn").textContent = "💾 O'zgarishlarni saqlash";
+      document.getElementById("adminCancelEditBtn").classList.remove("hidden");
+      document.getElementById("adminPushkaForm").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function cancelEditItem() {
+      document.getElementById("editItemIndex").value = "-1";
+      document.getElementById("adminFileName").value = "";
+      document.getElementById("adminCaptionText").value = "";
+      document.getElementById("adminFilePicker").value = "";
+      document.getElementById("adminFormTitle").textContent = "➕ Yangi xabar (pushka) qo'shish";
+      document.getElementById("adminSubmitBtn").textContent = "➕ Ro'yxatga qo'shish";
+      document.getElementById("adminCancelEditBtn").classList.add("hidden");
+    }
+
+    function deleteAdminItem(idx) {
+      botState.items.splice(idx, 1);
+      renderAdminView();
+      showToast("Xabar ro'yxatdan o'chirildi", "info");
+    }
+
+    function resetAllAdminData() {
+      botState = JSON.parse(JSON.stringify(INITIAL_BOT_STATE));
+      cancelEditItem();
+      renderAdminView();
+      showToast("Standart PUSHKI_DATA tiklandi");
+    }
+
+    function generatePythonSnippet() {
+      const itemsStr = botState.items.map(item => {
+        const escapedText = item.text.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
+        return `    {\n        "type": "${item.type}",\n        "file": "${item.file}",\n        "text": "${escapedText}",\n    },`;
+      }).join("\n");
+
+      const code = `INTERVAL_SECONDS = ${botState.interval}\n\nPUSHKI_DATA = [\n${itemsStr}\n]`;
+      document.getElementById("pythonCodeOutput").textContent = code;
+      return code;
+    }
+
+    function copyPythonCode() {
+      const code = generatePythonSnippet();
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Python kod buferga nusxalandi!");
+    }
+
+    function downloadJsonConfig() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(botState, null, 2));
+      const a = document.createElement("a");
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", "pushki_config.json");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("pushki_config.json yuklab olindi!");
+    }
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      updateCalculator();
+      renderAdminView();
+    });
+  </script>
+</body>
+</html>
